@@ -31,10 +31,15 @@ router.post("/kek.php", function(req, res) {
       return res.status(400).json({error: "Name and password required"});
     } else {
       if (jjj.data && jjj.pcomp) {
-        const ttt = {name: jjj.data.name, hhh: "<p>Heh...</p>"};
-        req.session.userId = jjj.data.name;
-        req.session.isAuthenticated = true;
-        res.json(ttt);
+        req.session.regenerate(function(err) {
+          if (err) {
+            console.log(err);
+            return res.status(500).json({error: "Server error"});
+          }
+          req.session.userId = jjj.data.name;
+          req.session.isAuthenticated = true;
+          res.json(ttt);
+        });
       } else {
         res.status(404).json({error: "Error"});
       }
