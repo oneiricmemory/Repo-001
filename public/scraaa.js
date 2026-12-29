@@ -49,7 +49,7 @@ const {createApp, h, ref, reactive, provide, inject, watch} = Vue;
             return res.json();
           })
           .then(function(iii) {
-            prompt("Hash:", iii.name);
+            alert(`Welcome, ${iii.name}.`);
             inn.value = html([iii.hhh]);
             sst.val = 1;
           })
