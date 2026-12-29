@@ -15,7 +15,6 @@ export async function clsmdb() {
 }
 export const userSchema = new mongoose.Schema({
   name: String,
-  age: Number,
   password: String
 });
-export const User = mongoose.model("User", userSchema);
+export const cUser = mongoose.model("cUser", userSchema);
