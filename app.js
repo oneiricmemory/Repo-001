@@ -6,7 +6,7 @@ import session from "express-session";
 const app = express();
 const port = process.env.PORT || 4000;
 app.use(session({
-  secret: 'your-secret-key',
+  secret: process.env.SECRET_KEY,
   resave: false,
   saveUninitialized: false
 }));
