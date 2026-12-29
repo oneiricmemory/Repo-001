@@ -31,6 +31,7 @@ router.post("/kek.php", function(req, res) {
       return res.status(400).json({error: "Name and password required"});
     } else {
       if (jjj.data && jjj.pcomp) {
+        const ttt = {name: jjj.data.name, hhh: "<p>Heh...</p>"};
         req.session.regenerate(function(err) {
           if (err) {
             console.log(err);
