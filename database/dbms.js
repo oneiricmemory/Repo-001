@@ -1,11 +1,14 @@
 import mongoose from "mongoose";
-export async function conmdb() {
-  const mongodb = process.env.MONGODB_URI;
-  if (!mongodb) {
-    throw new Error("MONGODB_URI is not set");
+export function conmdb() {
+  async function condb() {
+    const mongodb = process.env.MONGODB_URI;
+    if (!mongodb) {
+      throw new Error("MONGODB_URI is not set");
+    }
+    await mongoose.connect(mongodb);
   }
-  await mongoose.connect(mongodb);
-  console.log("cs");
+  condb()
+  .catch(function(err) {console.log(err);});
 }
 export function clsmdb() {
   async function clsdb() {
