@@ -20,6 +20,7 @@ router.post("/kek.php", function(req, res) {
     const salt = await bcrypt.genSalt(10);
     const sp = await bcrypt.hash(password, salt); 
     return {obj: obj, data: data, empty: 0, sp: sp};
+    console.log(sp);
   }
   kek()
   .then(function(jjj) {
