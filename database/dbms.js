@@ -6,13 +6,12 @@ export async function conmdb() {
   }
   await mongoose.connect(mongodb);
 }
-export function clsmdb() {
-  async function clsdb() {
+export async function clsmdb() {
+  try {
     await mongoose.connection.close();
-    console.log("ce");
+  } catch (err) {
+    console.log(err);
   }
-  clsdb()
-  .catch(function(err) {console.log(err);});
 }
 export const userSchema = new mongoose.Schema({
   name: String,
