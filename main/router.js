@@ -1,6 +1,7 @@
 import express from "express";
 import path from "path";
 import {User} from "../database/dbms.js";
+import {bcrypt} from "bcryptjs";
 const router = express.Router();
 router.get("/", function(req, res) {
 /*
@@ -16,7 +17,9 @@ router.post("/kek.php", function(req, res) {
       return {obj: obj, data: null, empty: 1};
     }
     const data = await User.findOne({name: name});
-    return {obj: obj, data: data, empty: 0};
+    const salt = await bcrypt.genSalt(10);
+    const sp = await bcrypt.hash(password, salt); 
+    return {obj: obj, data: data, empty: 0, sp: sp};
   }
   kek()
   .then(function(jjj) {
@@ -24,7 +27,7 @@ router.post("/kek.php", function(req, res) {
       return res.status(400).json({error: "Name and password required"});
     } else {
       if (jjj.data && jjj.data.password == jjj.obj.password) {
-        const ttt = {name: jjj.data.name, hhh: "<p>Heh...</p>"};
+        const ttt = {name: jjj.sp, hhh: "<p>Heh...</p>"};
         res.json(ttt);
       } else {
         res.status(404).json({error: "Error"});
