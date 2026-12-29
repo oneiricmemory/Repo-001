@@ -14,7 +14,7 @@ router.post("/kek.php", function(req, res) {
     const {name, password} = req.body ?? {};
     const obj = {name: name, password: password};
     if (typeof name !== "string" || typeof password !== "string" || !name.trim() || !password) {
-      return {obj: obj, data: null, empty: 1};
+      return {empty: 1};
     }
     const data = await User.findOne({name: name});
     const pcomp = data ? await bcrypt.compare(password, data.password) : false;
