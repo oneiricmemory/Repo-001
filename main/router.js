@@ -17,17 +17,15 @@ router.post("/kek.php", function(req, res) {
       return {obj: obj, data: null, empty: 1};
     }
     const data = await User.findOne({name: name});
-    const salt = await bcrypt.genSalt(10);
-    const sp = await bcrypt.hash(password, salt); 
-    return {obj: obj, data: data, empty: 0, sp: sp};
-    console.log(sp);
+    const pcomp = await bcrypt.compare(password, data.password);
+    return {obj: obj, data: data, empty: 0, pcomp: pcomp};
   }
   kek()
   .then(function(jjj) {
     if (jjj.empty == 1) {
       return res.status(400).json({error: "Name and password required"});
     } else {
-      if (jjj.data && jjj.data.password == jjj.obj.password) {
+      if (jjj.data && pcomp) {
         const ttt = {name: jjj.sp, hhh: "<p>Heh...</p>"};
         res.json(ttt);
       } else {
