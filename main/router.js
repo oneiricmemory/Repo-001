@@ -18,7 +18,7 @@ router.post("/kek.php", function(req, res) {
     }
     const data = await User.findOne({name: name});
     const pcomp = await bcrypt.compare(password, data.password);
-    return {obj: obj, data: data, empty: 0, pcomp: pcomp};
+    return {data: data, empty: 0, pcomp: pcomp};
   }
   kek()
   .then(function(jjj) {
@@ -26,7 +26,7 @@ router.post("/kek.php", function(req, res) {
       return res.status(400).json({error: "Name and password required"});
     } else {
       if (jjj.data && jjj.pcomp) {
-        const ttt = {name: jjj.pcomp, hhh: "<p>Heh...</p>"};
+        const ttt = {name: jjj.data.name, hhh: "<p>Heh...</p>"};
         res.json(ttt);
       } else {
         res.status(404).json({error: "Error"});
