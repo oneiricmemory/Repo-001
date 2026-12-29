@@ -10,15 +10,13 @@ router.get("/", function(req, res) {
 });
 router.post("/kek.php", function(req, res) {
   async function kek() {
-    const {name, password} = req.body;
+    const {name, password} = req.body ?? {};
     const obj = {name: name, password: password};
-    const empty = {val: 0};
     if (typeof name !== "string" || typeof password !== "string" || !name.trim() || !password) {
-      empty.val = 1;
+      return {obj: obj, data: null, empty: 1};
     }
-    const data = await User.findOne({name: req.body.name});
-    const jjj = {obj: obj, data: data, empty: empty.val}; 
-    return jjj;
+    const data = await User.findOne({name: name});
+    return {obj: obj, data: data, empty: 0};
   }
   kek()
   .then(function(jjj) {
