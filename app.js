@@ -12,12 +12,12 @@ if (!process.env.SECRET_KEY) {
 app.use(session({
   secret: process.env.SECRET_KEY,
   resave: false,
+  rolling: true,
   saveUninitialized: false,
   store: MongoStore.create({mongoUrl: process.env.MONGODB_URI}),
   cookie: {
     sameSite: "lax",
-    maxAge: 1000 * 60 * 30,
-    rolling: true
+    maxAge: 1000 * 60 * 30
   }
 }));
 app.use(express.json());
