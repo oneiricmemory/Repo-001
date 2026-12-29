@@ -1,12 +1,11 @@
 import mongoose from "mongoose";
-export function conmdb() {
-  async function rundb() {
-    const mongodb = "mongodb+srv://dmagonzales24:bxuCsn2TrOY2OGeP@cluster0.stfugwx.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
-    await mongoose.connect(mongodb);
-    console.log("cs");
+export async function conmdb() {
+  const mongodb = process.env.MONGODB_URI;
+  if (!mongodb) {
+    throw new Error("MONGODB_URI is not set");
   }
-  rundb()
-  .catch(function(err) {console.log(err);});
+  await mongoose.connect(mongodb);
+  console.log("cs");
 }
 export function clsmdb() {
   async function clsdb() {
