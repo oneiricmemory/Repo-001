@@ -11,10 +11,10 @@ const {createApp, h, ref, reactive, provide, inject, watch} = Vue;
         function iinput2(event) {
           ddd2.value = event.target.value;
         }
-        const state = reactive( {
+        const state = reactive({
           clicked: 0
         });
-        const sst = reactive( {
+        const sst = reactive({
           val: 0
         });
         const inn = ref("");
