@@ -32,6 +32,8 @@ router.post("/kek.php", function(req, res) {
     } else {
       if (jjj.data && jjj.pcomp) {
         const ttt = {name: jjj.data.name, hhh: "<p>Heh...</p>"};
+        req.session.userId = jjj.data.name;
+        req.session.isAuthenticated = true;
         res.json(ttt);
       } else {
         res.status(404).json({error: "Error"});
