@@ -51,6 +51,7 @@ const {createApp, h, ref, reactive, provide, inject, watch} = Vue;
           .then(function(iii) {
             alert(`Welcome, ${iii.name}.`);
             inn.value = html([iii.hhh]);
+            sst.val = 1;
           })
           .catch(function(err) {
             console.log(err);
