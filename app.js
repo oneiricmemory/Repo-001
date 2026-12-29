@@ -3,6 +3,7 @@ import path from "path";
 import {conmdb} from "./database/dbms.js";
 import router from "./main/router.js";
 import session from "express-session";
+import MongoStore from "connect-mongo";
 const app = express();
 const port = process.env.PORT || 4000;
 if (!process.env.SECRET_KEY) {
