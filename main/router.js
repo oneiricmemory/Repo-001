@@ -1,6 +1,6 @@
 import express from "express";
 import path from "path";
-import {User} from "../database/dbms.js";
+import {cUser} from "../database/dbms.js";
 import bcrypt from "bcryptjs";
 const router = express.Router();
 router.get("/", function(req, res) {
@@ -16,7 +16,7 @@ router.post("/kek.php", function(req, res) {
     if (typeof name !== "string" || typeof password !== "string" || !name.trim() || !password) {
       return {empty: 1};
     }
-    const data = await User.findOne({name: name});
+    const data = await cUser.findOne({name: name});
     const pcomp = {};
     if (data) {
       pcomp.val = await bcrypt.compare(password, data.password);
