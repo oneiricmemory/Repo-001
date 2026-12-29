@@ -12,7 +12,10 @@ app.use(session({
   secret: process.env.SECRET_KEY,
   resave: false,
   saveUninitialized: false,
-  cookie: {sameSite: "lax"}
+  cookie: {
+    sameSite: "lax",
+    maxAge: 1000 * 60 * 30
+  }
 }));
 app.use(express.json());
 app.use(express.static(path.join(import.meta.dirname, "public")));
