@@ -17,7 +17,7 @@ router.post("/kek.php", function(req, res) {
       return {obj: obj, data: null, empty: 1};
     }
     const data = await User.findOne({name: name});
-    const pcomp = await bcrypt.compare(password, data.password);
+    const pcomp = data ? await bcrypt.compare(password, data.password) : false;
     return {data: data, empty: 0, pcomp: pcomp};
   }
   kek()
