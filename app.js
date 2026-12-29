@@ -14,7 +14,8 @@ app.use(session({
   saveUninitialized: false,
   cookie: {
     sameSite: "lax",
-    maxAge: 1000 * 60 * 30
+    maxAge: 1000 * 60 * 30,
+    rolling: true
   }
 }));
 app.use(express.json());
