@@ -9,5 +9,4 @@ app.use(express.static(path.join(import.meta.dirname, "public")));
 app.use("/", router);
 await conmdb();
 app.listen(port);
-});
 export default app;
