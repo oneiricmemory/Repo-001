@@ -1,7 +1,7 @@
 import express from "express";
 import path from "path";
 import {User} from "../database/dbms.js";
-import {bcrypt} from "bcryptjs";
+import bcrypt from "bcryptjs";
 const router = express.Router();
 router.get("/", function(req, res) {
 /*
