@@ -5,10 +5,14 @@ import router from "./main/router.js";
 import session from "express-session";
 const app = express();
 const port = process.env.PORT || 4000;
+if (!process.env.SECRET_KEY) {
+  throw new Error("SECRET_KEY is not set");
+}
 app.use(session({
   secret: process.env.SECRET_KEY,
   resave: false,
-  saveUninitialized: false
+  saveUninitialized: false,
+  cookie: {sameSite: "lax"}
 }));
 app.use(express.json());
 app.use(express.static(path.join(import.meta.dirname, "public")));
