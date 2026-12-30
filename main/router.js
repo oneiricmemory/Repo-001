@@ -5,7 +5,20 @@ import bcrypt from "bcryptjs";
 import {rateLimit} from "express-rate-limit";
 const router = express.Router();
 const loginLimiter = rateLimit({windowMs: 15 * 60 * 1000, limit: 10, skipSuccessfulRequests: true});
+const indexCsp = [
+  "default-src 'none'",
+  "script-src 'self'" +
+    " https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js" +
+    " https://unpkg.com/vue@3.5.46/dist/vue.runtime.global.prod.js" +
+    " https://unpkg.com/htm@3.1.1/dist/htm.js",
+  "connect-src 'self'",
+  "img-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "frame-ancestors 'none'"
+].join("; ");
 router.get("/", function(req, res) {
+  res.set("Content-Security-Policy", indexCsp);
   res.sendFile(path.join(import.meta.dirname, "../files/index.html"));
 });
 router.get("/scraaa.js", function(req, res) {
