@@ -26,9 +26,12 @@ router.get("/scrbbb.js", function(req, res) {
 });
 router.post("/lol.php", auth, function(req, res) {
   req.session.destroy(function (err) {
-    console.log(err);
+    if (err) {
+      console.log(err);
+      return res.status(500).json({error: "Server error"});
+    }
+    res.redirect("/");;
   });
-  res.redirect("/");
 });
 router.post("/kek.php", loginLimiter, function(req, res) {
   async function kek() {
