@@ -1,6 +1,7 @@
-const {h, createApp, ref, reactive, onMounted, nextTick} = Vue;
+const {h, createApp, ref, reactive, defineAsyncComponent} = Vue;
 const {animate, scroll} = Motion;
 const html = htm.bind(h);
+const {Kek} = await import('./vob.js');
 const Lel = {
   setup: function() {
     const state = reactive({clicked: 0});
