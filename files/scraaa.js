@@ -46,7 +46,7 @@ const Cmpbutton = {
         })
         .then(function(iii) {
            alert(`Welcome, ${iii.name}.`);
-           window.location.assign("/dashboard.php");
+           window.location.assign("/castellatedabbey.php");
         })
         .catch(function(err) {
           console.log(err);
