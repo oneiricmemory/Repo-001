@@ -8,6 +8,17 @@ import MongoStore from "connect-mongo";
 const app = express();
 app.set("trust proxy", 3);
 const port = 4000;
+const ses = session({
+  secret: process.env.SECRET_KEY,
+  resave: false,
+  rolling: true,
+  saveUninitialized: false,
+  store: MongoStore.create({mongoUrl: process.env.MONGODB_URI}),
+  cookie: {
+    sameSite: "lax",
+    maxAge: 1000 * 60 * 30
+  }
+});
 const limiter = rateLimit({
 	windowMs: 15 * 60 * 1000, // 15 minutes
 	limit: 100, // Limit each IP to 100 requests per `window` (here, per 15 minutes).
@@ -20,17 +31,7 @@ if (!process.env.SECRET_KEY) {
   throw new Error("SECRET_KEY is not set");
 }
 app.use(limiter);
-app.use(session({
-  secret: process.env.SECRET_KEY,
-  resave: false,
-  rolling: true,
-  saveUninitialized: false,
-  store: MongoStore.create({mongoUrl: process.env.MONGODB_URI}),
-  cookie: {
-    sameSite: "lax",
-    maxAge: 1000 * 60 * 30
-  }
-}));
+app.use(ses);
 app.use(express.json());
 app.use("/", router);
 await conmdb();
