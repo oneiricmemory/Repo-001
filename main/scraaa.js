@@ -50,10 +50,7 @@ const Cmpbutton = {
         })
         .then(function(iii) {
            alert(`Welcome, ${iii.name}.`);
-           fetch(
-             "/dashboard.php", {
-             method: "GET"
-           }
+           window.location.assign("/dashboard.php");
         )
         })
         .catch(function(err) {
