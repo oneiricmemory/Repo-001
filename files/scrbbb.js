@@ -13,6 +13,9 @@ const Lel = {
              method: "POST"
           }
         )
+        .then(function() {
+          window.location.assign("/");
+        })
         .catch(function(err) {
           console.log(err);
           alert(err);
