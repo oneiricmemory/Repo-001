@@ -3,7 +3,9 @@ import path from "path";
 import {cUser} from "../database/dbms.js";
 import bcrypt from "bcryptjs";
 const router = express.Router();
-router.get("/", function(req, res) {
+import {rateLimit} from "express-rate-limit";
+const loginLimiter = rateLimit({windowMs: 15 * 60 * 1000, limit: 10, skipSuccessfulRequests: true});
+router.get("/", loginLimiter, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/index.html"));
 });
 router.get("/scraaa.js", function(req, res) {
