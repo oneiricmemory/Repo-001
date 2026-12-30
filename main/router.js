@@ -6,8 +6,7 @@ import {rateLimit} from "express-rate-limit";
 import {indexCsp} from "./csp.js";
 const router = express.Router();
 const loginLimiter = rateLimit({windowMs: 15 * 60 * 1000, limit: 10, skipSuccessfulRequests: true});
-router.get("/", function(req, res) {
-  res.set("Content-Security-Policy", indexCsp);
+router.get("/", indexCsp, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/index.html"));
 });
 router.get("/scraaa.js", function(req, res) {
