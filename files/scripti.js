@@ -1,7 +1,7 @@
 const {createApp, h, ref, reactive} = Vue;
 const {animate, scroll} = Motion;
 const html = htm.bind(h);
-const Cmpbutton = {
+const Vuapp = {
   setup: function(props, context) {
     const ddd1 = ref("");
     function iinput1(event) {
@@ -65,17 +65,6 @@ const Cmpbutton = {
            : html `<button style=${style1} disabled>Login</button>`
          }
       </div>
-    `;
-  }
-};
-const Vuapp = {
-  components: {
-    Cmpbutton
-  },
-  setup: function() {
-    return () => html `
-        <${Cmpbutton}/>
-        <br/>
     `;
   }
 };
