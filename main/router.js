@@ -7,6 +7,9 @@ router.get("/scraaa.js", function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "scraaa.js"));
 });
 router.get("/dashboard.php", function(req, res) {
+  if (!req.session.isAuthenticated) {
+    return res.redirect("/");
+  }
   res.sendFile(path.join(import.meta.dirname, "dash.html"));
 });
 router.post("/kek.php", function(req, res) {
