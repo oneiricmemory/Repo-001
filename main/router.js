@@ -12,14 +12,14 @@ router.get("/", indexCsp, function(req, res) {
 router.get("/scraaa.js", function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/scraaa.js"));
 });
-router.get("/scrbbb.js", function(req, res) {
-  res.sendFile(path.join(import.meta.dirname, "../files/scrbbb.js"));
-});
 router.get("/dashboard.php", function(req, res) {
   if (!req.session.isAuthenticated) {
     return res.redirect("/");
   }
   res.sendFile(path.join(import.meta.dirname, "../files/dash.html"));
+});
+router.get("/scrbbb.js", function(req, res) {
+  res.sendFile(path.join(import.meta.dirname, "../files/scrbbb.js"));
 });
 router.post("/kek.php", loginLimiter, function(req, res) {
   async function kek() {
