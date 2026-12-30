@@ -6,6 +6,7 @@ import { rateLimit } from 'express-rate-limit';
 import session from "express-session";
 import MongoStore from "connect-mongo";
 const app = express();
+app.set("trust proxy", 1);
 const port = process.env.PORT || 4000;
 const limiter = rateLimit({
 	windowMs: 15 * 60 * 1000, // 15 minutes
