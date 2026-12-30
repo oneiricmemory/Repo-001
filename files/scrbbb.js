@@ -5,7 +5,7 @@ const Lel = {
   setup: function() {
     const state = reactive({clicked: 0});
     const style0 = {width: "100%", display: "block"};
-    const style1 = {width: "100%", display: "block"};
+    const style1 = {width: "100%"};
     function fnclick() {
       state.clicked = 1;
         fetch(
