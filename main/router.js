@@ -24,6 +24,9 @@ router.get("/castellatedabbey.php", auth, dashCsp, function(req, res) {
 router.get("/scriptii.js", auth, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/scriptii.js"));
 });
+router.get("/vob.js", auth, function(req, res) {
+  res.sendFile(path.join(import.meta.dirname, "../files/vob.js"));
+});
 router.post("/lol.php", auth, function(req, res) {
   req.session.destroy(function (err) {
     if (err) {
