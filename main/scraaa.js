@@ -14,10 +14,6 @@ const Cmpbutton = {
     const state = reactive({
       clicked: 0
     });
-    const sst = reactive({
-      val: 0
-    });
-    const inn = ref("");
     const styled = {
       width: "100%",
       display: "block",
@@ -62,15 +58,12 @@ const Cmpbutton = {
     }
     return () => html `
       <div style=${styled}>
-        ${sst.val == 0
-          ? html`<input style=${style0} value=${ddd1.value} onInput=${iinput1}></input>
-            <input type="password" style=${style0} value=${ddd2.value} onInput=${iinput2}></input>
-            ${state.clicked == 0
-                ? html `<button style=${style1} onClick=${fnclick1}>Button</button>`
-                 : html `<button style=${style1} disabled></button>`
-            }`
-          : html`${inn.value}`
-        }
+         <input style=${style0} value=${ddd1.value} onInput=${iinput1}></input>
+         <input type="password" style=${style0} value=${ddd2.value} onInput=${iinput2}></input>
+         ${state.clicked == 0
+           ? html `<button style=${style1} onClick=${fnclick1}>Button</button>`
+           : html `<button style=${style1} disabled></button>`
+         }
       </div>
     `;
   }
