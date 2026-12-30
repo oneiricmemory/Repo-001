@@ -50,8 +50,11 @@ const Cmpbutton = {
         })
         .then(function(iii) {
            alert(`Welcome, ${iii.name}.`);
-           inn.value = html([iii.hhh]);
-           sst.val = 1;
+           fetch(
+             "/dashboard.php", {
+             method: "GET"
+           }
+        )
         })
         .catch(function(err) {
           console.log(err);
