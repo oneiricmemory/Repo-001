@@ -21,7 +21,7 @@ router.get("/scraaa.js", function(req, res) {
 router.get("/dashboard.php", auth, dashCsp, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/dash.html"));
 });
-router.get("/scrbbb.js", function(req, res) {
+router.get("/scrbbb.js", auth, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/scrbbb.js"));
 });
 router.post("/lol.php", auth, function(req, res) {
