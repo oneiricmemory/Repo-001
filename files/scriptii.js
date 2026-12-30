@@ -32,4 +32,4 @@ const Lel = {
     `;
   }
 }
-createApp(Panel).mount("#container");
+createApp({render: () => h(Panel)}).mount("#container");
