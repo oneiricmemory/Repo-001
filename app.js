@@ -2,7 +2,7 @@ import express from "express";
 import path from "path";
 import {conmdb} from "./database/dbms.js";
 import router from "./main/router.js";
-import { rateLimit } from 'express-rate-limit';
+import {rateLimit} from 'express-rate-limit';
 import session from "express-session";
 import MongoStore from "connect-mongo";
 const app = express();
