@@ -6,6 +6,9 @@ const router = express.Router();
 router.get("/scraaa.js", function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "scraaa.js"));
 });
+router.get("/dashboard.php", function(req, res) {
+  res.sendFile(path.join(import.meta.dirname, "scraaa.js"));
+});
 router.post("/kek.php", function(req, res) {
   async function kek() {
     const {name, password} = req.body ?? {};
