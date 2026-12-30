@@ -4,10 +4,14 @@ import {conmdb} from "./database/dbms.js";
 import router from "./main/router.js";
 import {rateLimit} from 'express-rate-limit';
 import session from "express-session";
+import helmet from "helmet";
 import MongoStore from "connect-mongo";
 const app = express();
 app.set("trust proxy", 3);
 const port = process.env.PORT || 4000;
+const helm = helmet({
+  contentSecurityPolicy: false
+});
 const ses = session({
   secret: process.env.SECRET_KEY,
   resave: false,
@@ -32,6 +36,7 @@ if (!process.env.SECRET_KEY) {
 }
 app.use(limiter);
 app.use(ses);
+app.use(helm);
 app.use(express.json());
 app.use("/", router);
 await conmdb();
