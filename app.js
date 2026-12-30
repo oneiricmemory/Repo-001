@@ -7,7 +7,7 @@ import session from "express-session";
 import MongoStore from "connect-mongo";
 const app = express();
 app.set("trust proxy", 3);
-const port = 4000;
+const port = process.env.PORT || 4000;
 const ses = session({
   secret: process.env.SECRET_KEY,
   resave: false,
