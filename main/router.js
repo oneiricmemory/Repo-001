@@ -6,16 +6,18 @@ import {rateLimit} from "express-rate-limit";
 import {indexCsp} from "./csp.js";
 const router = express.Router();
 const loginLimiter = rateLimit({windowMs: 15 * 60 * 1000, limit: 10, skipSuccessfulRequests: true});
+function auth() {
+  if (!req.session.isAuthenticated) {
+    return res.redirect("/");
+  }
+}
 router.get("/", indexCsp, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/index.html"));
 });
 router.get("/scraaa.js", function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/scraaa.js"));
 });
-router.get("/dashboard.php", function(req, res) {
-  if (!req.session.isAuthenticated) {
-    return res.redirect("/");
-  }
+router.get("/dashboard.php", auth, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/dash.html"));
 });
 router.get("/scrbbb.js", function(req, res) {
