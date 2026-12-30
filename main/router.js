@@ -3,14 +3,17 @@ import path from "path";
 import {cUser} from "../database/dbms.js";
 import bcrypt from "bcryptjs";
 const router = express.Router();
+router.get("/", function(req, res) {
+  res.sendFile(path.join(import.meta.dirname, "../files/index.html"));
+});
 router.get("/scraaa.js", function(req, res) {
-  res.sendFile(path.join(import.meta.dirname, "scraaa.js"));
+  res.sendFile(path.join(import.meta.dirname, "../files/scraaa.js"));
 });
 router.get("/dashboard.php", function(req, res) {
   if (!req.session.isAuthenticated) {
     return res.redirect("/");
   }
-  res.sendFile(path.join(import.meta.dirname, "dash.html"));
+  res.sendFile(path.join(import.meta.dirname, "../files/dash.html"));
 });
 router.post("/kek.php", function(req, res) {
   async function kek() {
