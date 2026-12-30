@@ -11,6 +11,9 @@ router.get("/", function(req, res) {
 router.get("/scraaa.js", function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/scraaa.js"));
 });
+router.get("/scrbbb.js", function(req, res) {
+  res.sendFile(path.join(import.meta.dirname, "../files/scrbbb.js"));
+});
 router.get("/dashboard.php", function(req, res) {
   if (!req.session.isAuthenticated) {
     return res.redirect("/");
