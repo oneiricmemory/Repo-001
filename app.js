@@ -6,7 +6,7 @@ import { rateLimit } from 'express-rate-limit';
 import session from "express-session";
 import MongoStore from "connect-mongo";
 const app = express();
-app.set("trust proxy", 1);
+app.set("trust proxy", 2);
 app.get("/ip", (req, res) => res.send(req.ip));
 const port = process.env.PORT || 4000;
 const limiter = rateLimit({
