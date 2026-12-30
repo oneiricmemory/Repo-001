@@ -6,10 +6,11 @@ import {rateLimit} from "express-rate-limit";
 import {indexCsp} from "./csp.js";
 const router = express.Router();
 const loginLimiter = rateLimit({windowMs: 15 * 60 * 1000, limit: 10, skipSuccessfulRequests: true});
-function auth() {
+function auth(req, res, next) {
   if (!req.session.isAuthenticated) {
     return res.redirect("/");
   }
+  next();
 }
 router.get("/", indexCsp, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/index.html"));
