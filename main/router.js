@@ -15,14 +15,14 @@ function auth(req, res, next) {
 router.get("/", indexCsp, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/index.html"));
 });
-router.get("/scraaa.js", function(req, res) {
-  res.sendFile(path.join(import.meta.dirname, "../files/scraaa.js"));
+router.get("/scripti.js", function(req, res) {
+  res.sendFile(path.join(import.meta.dirname, "../files/scripti.js"));
 });
 router.get("/castellatedabbey.php", auth, dashCsp, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/castellatedabbey.html"));
 });
-router.get("/scrbbb.js", auth, function(req, res) {
-  res.sendFile(path.join(import.meta.dirname, "../files/scrbbb.js"));
+router.get("/script.js", auth, function(req, res) {
+  res.sendFile(path.join(import.meta.dirname, "../files/scriptii.js"));
 });
 router.post("/lol.php", auth, function(req, res) {
   req.session.destroy(function (err) {
