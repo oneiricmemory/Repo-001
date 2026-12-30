@@ -32,4 +32,4 @@ const Lel = {
     `;
   }
 }
-createApp(Kek).mount("#container");
+createApp(Panel).mount("#container");
