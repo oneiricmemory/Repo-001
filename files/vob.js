@@ -14,4 +14,5 @@ export const Kek = {
       <button onClick=${fun} type="button">Button</button>
       <p>${ddd.value}</p>
    `;
-}
+  }
+};
