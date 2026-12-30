@@ -31,4 +31,4 @@ const Lel = {
     `;
   }
 }
-createApp(Lel).mount("#container");
+createApp(Kek).mount("#container");
