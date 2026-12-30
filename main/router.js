@@ -5,7 +5,7 @@ import bcrypt from "bcryptjs";
 import {rateLimit} from "express-rate-limit";
 const router = express.Router();
 const loginLimiter = rateLimit({windowMs: 15 * 60 * 1000, limit: 10, skipSuccessfulRequests: true});
-router.get("/", loginLimiter, function(req, res) {
+router.get("/", function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/index.html"));
 });
 router.get("/scraaa.js", function(req, res) {
@@ -17,7 +17,7 @@ router.get("/dashboard.php", function(req, res) {
   }
   res.sendFile(path.join(import.meta.dirname, "../files/dash.html"));
 });
-router.post("/kek.php", function(req, res) {
+router.post("/kek.php", loginLimiter, function(req, res) {
   async function kek() {
     const {name, password} = req.body ?? {};
     const obj = {name: name, password: password};
