@@ -51,7 +51,6 @@ const Cmpbutton = {
         .then(function(iii) {
            alert(`Welcome, ${iii.name}.`);
            window.location.assign("/dashboard.php");
-        )
         })
         .catch(function(err) {
           console.log(err);
