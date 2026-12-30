@@ -18,8 +18,8 @@ router.get("/", indexCsp, function(req, res) {
 router.get("/scraaa.js", function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/scraaa.js"));
 });
-router.get("/dashboard.php", auth, dashCsp, function(req, res) {
-  res.sendFile(path.join(import.meta.dirname, "../files/dash.html"));
+router.get("/castellatedabbey.php", auth, dashCsp, function(req, res) {
+  res.sendFile(path.join(import.meta.dirname, "../files/castellatedabbey.html"));
 });
 router.get("/scrbbb.js", auth, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/scrbbb.js"));
