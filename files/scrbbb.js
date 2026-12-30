@@ -6,7 +6,7 @@ const Lel = {
     const state = reactive({clicked: 0});
     const style0 = {width: "100%", display: "block"};
     const style1 = {width: "100%"};
-    function fnclick() {
+    function fnclick1() {
       state.clicked = 1;
         fetch(
           "/lol.php", {
