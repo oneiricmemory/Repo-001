@@ -34,9 +34,9 @@ const limiter = rateLimit({
 if (!process.env.SECRET_KEY) {
   throw new Error("SECRET_KEY is not set");
 }
+app.use(helm);
 app.use(limiter);
 app.use(ses);
-app.use(helm);
 app.use(express.json());
 app.use("/", router);
 await conmdb();
