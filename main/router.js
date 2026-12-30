@@ -24,6 +24,12 @@ router.get("/dashboard.php", auth, function(req, res) {
 router.get("/scrbbb.js", function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/scrbbb.js"));
 });
+router.get("lol.php", auth, function(req, res) {
+  req.session.destroy(function (err) {
+    console.log(err);
+  });
+  res.redirect("/");
+});
 router.post("/kek.php", loginLimiter, function(req, res) {
   async function kek() {
     const {name, password} = req.body ?? {};
