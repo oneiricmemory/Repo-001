@@ -68,4 +68,4 @@ const Vuapp = {
     `;
   }
 };
-createApp(Vuapp).mount("#dv0");
+createApp(Vuapp).mount("#container");
