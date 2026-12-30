@@ -21,7 +21,7 @@ router.get("/scripti.js", function(req, res) {
 router.get("/castellatedabbey.php", auth, dashCsp, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/castellatedabbey.html"));
 });
-router.get("/script.js", auth, function(req, res) {
+router.get("/scriptii.js", auth, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/scriptii.js"));
 });
 router.post("/lol.php", auth, function(req, res) {
