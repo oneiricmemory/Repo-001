@@ -62,7 +62,7 @@ router.post("/kek.php", loginLimiter, function(req, res) {
       return res.status(400).json({error: "Name and password required"});
     } else {
       if (jjj.data && jjj.pcomp) {
-        const ttt = {name: jjj.data.name};
+        const ttt = {name: jjj.data.name, ddss="./42fb7c15-77a4-4659-8880-b92d9562d8db.js"};
         req.session.regenerate(function(err) {
           if (err) {
             console.log(err);
