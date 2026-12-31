@@ -47,7 +47,7 @@ const Vuapp = [{
         })
         .then(async function(iii) {
            alert(`Welcome, ${iii.name}.`);
-           Vuapp[0] = (await import('./vob.js')).default;
+           Vuapp[0] = (await import('./vobi.js')).default;
            mstate.val = 1;
         })
         .catch(function(err) {
