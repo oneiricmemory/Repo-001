@@ -43,7 +43,6 @@ router.post("/lol.php", auth, function(req, res) {
 router.post("/kek.php", loginLimiter, function(req, res) {
   async function kek() {
     const {name, password} = req.body ?? {};
-    const obj = {name: name, password: password};
     if (typeof name !== "string" || typeof password !== "string" || !name.trim() || !password) {
       return {empty: 1};
     }
