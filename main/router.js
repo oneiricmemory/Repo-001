@@ -5,6 +5,7 @@ import bcrypt from "bcryptjs";
 import {rateLimit} from "express-rate-limit";
 import {indexCsp} from "./csp.js";
 const router = express.Router();
+const dummy = bcrypt.hashSync("random-dummy-password-that-is-never-used", 10);
 const loginLimiter = rateLimit({windowMs: 15 * 60 * 1000, limit: 10, skipSuccessfulRequests: true});
 function auth(req, res, next) {
   if (!req.session.isAuthenticated) {
@@ -42,7 +43,6 @@ router.post("/lol.php", auth, function(req, res) {
 });
 router.post("/kek.php", loginLimiter, function(req, res) {
   async function kek() {
-    const dummy = bcrypt.hashSync("random-dummy-password-that-is-never-used", 12);
     const {name, password} = req.body ?? {};
     if (typeof name !== "string" || typeof password !== "string" || !name.trim() || !password) {
       return {empty: 1};
