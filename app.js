@@ -27,6 +27,7 @@ const ses = session({
   saveUninitialized: false,
   store: MongoStore.create({mongoUrl: process.env.MONGODB_URI}),
   cookie: {
+    secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     maxAge: 1000 * 60 * 30
   }
