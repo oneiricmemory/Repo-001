@@ -22,8 +22,8 @@ router.get("/scripti.js", function(req, res) {
 router.get("/vobi.js", function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/vobi.js"));
 });
-router.get("/vobii.js", auth, function(req, res) {
-  res.sendFile(path.join(import.meta.dirname, "../files/vobii.js"));
+router.get("/42fb7c15-77a4-4659-8880-b92d9562d8db.js", auth, function(req, res) {
+  res.sendFile(path.join(import.meta.dirname, "../files/42fb7c15-77a4-4659-8880-b92d9562d8db.js"));
 });
 router.get("/redroom.php", auth, function(req, res) {
   if (!(req.session.skey >= 2)) {
