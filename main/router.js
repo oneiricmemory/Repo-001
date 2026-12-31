@@ -25,7 +25,7 @@ router.get("/scriptii.js", auth, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/scriptii.js"));
 });
 router.get("/vobi.js", auth, function(req, res) {
-  res.sendFile(path.join(import.meta.dirname, "../files/vob.js"));
+  res.sendFile(path.join(import.meta.dirname, "../files/vobi.js"));
 });
 router.post("/lol.php", auth, function(req, res) {
   req.session.destroy(function (err) {
