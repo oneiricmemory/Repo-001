@@ -1,6 +1,7 @@
 const {h, ref, reactive} = Vue;
 const html = htm.bind(h);
 export default {
+  props: ["Vuapp", "mstate"],
   setup: function() {
     const state = reactive({clicked: 0});
     const style0 = {width: "100%", height: "35px", display: "block"};
