@@ -1,7 +1,8 @@
 const {createApp, h, ref, reactive} = Vue;
 const {animate, scroll} = Motion;
 const html = htm.bind(h);
-const Vuapp = {
+const mstate = reactive({val: 0});
+const Vuapp = [{
   setup: function(props, context) {
     const ddd1 = ref("");
     function iinput1(event) {
@@ -67,5 +68,12 @@ const Vuapp = {
       </div>
     `;
   }
-};
-createApp(Vuapp).mount("#container");
+}];
+const cccc = {val: 0};
+const aarr = [];
+function mmmm(ppaa, ppbb) {
+  aarr[ppbb] = createApp(ppaa);
+  aarr[ppbb].mount("#dv0");
+  cccc.val = ppbb;
+}
+mmmm(Vuapp[0], 0);
