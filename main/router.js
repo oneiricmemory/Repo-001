@@ -29,7 +29,7 @@ router.get("/redroom.php", auth, function(req, res) {
   if (!(req.session.skey >= 2)) {
     res.sendStatus(403);
   } else {
-    res.send("");
+    res.send("<div></div>");
   }
 });
 router.post("/lol.php", auth, function(req, res) {
