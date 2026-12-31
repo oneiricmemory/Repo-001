@@ -13,7 +13,7 @@ export default {
              method: "POST"
           }
         )
-        .then(function() {
+        .then(function(res) {
           if (!res.ok) {
             throw new Error("Request failed: " + res.status);
           }
