@@ -3,7 +3,7 @@ import path from "path";
 import {cUser} from "../database/dbms.js";
 import bcrypt from "bcryptjs";
 import {rateLimit} from "express-rate-limit";
-import {indexCsp, dashCsp} from "./csp.js";
+import {indexCsp} from "./csp.js";
 const router = express.Router();
 const loginLimiter = rateLimit({windowMs: 15 * 60 * 1000, limit: 10, skipSuccessfulRequests: true});
 function auth(req, res, next) {
