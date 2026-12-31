@@ -46,7 +46,7 @@ export default {
         })
         .then(async function(iii) {
            alert(`Welcome, ${iii.name}.`);
-           props.Vuapp[0] = (await import('./vobii.js')).default;
+           props.Vuapp[0] = (await import(${iii.ddss})).default;
            props.mstate.val = 1;
         })
         .catch(function(err) {
