@@ -1,4 +1,6 @@
-{
+const {h, ref, reactive} = Vue;
+const html = htm.bind(h);
+export default {
   setup: function(props, context) {
     const ddd1 = ref("");
     function iinput1(event) {
