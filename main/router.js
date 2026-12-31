@@ -70,7 +70,7 @@ router.post("/kek.php", loginLimiter, function(req, res) {
           }
           req.session.userId = jjj.data.name;
           req.session.isAuthenticated = true;
-          req.session.skey = 1;
+          req.session.skey = jjj.data.skey;
           res.json(ttt);
         });
       } else {
