@@ -77,3 +77,9 @@ function mmmm(ppaa, ppbb) {
   cccc.val = ppbb;
 }
 mmmm(Vuapp[0], 0);
+watch(mstate, () => {
+  if (mstate.val == 1) {
+    aarr[cccc.val].unmount();
+    mmm(oooo[nnn], nnn);
+  }
+});
