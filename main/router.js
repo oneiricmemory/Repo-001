@@ -18,12 +18,6 @@ router.get("/", indexCsp, function(req, res) {
 router.get("/scripti.js", function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/scripti.js"));
 });
-router.get("/castellatedabbey.php", auth, dashCsp, function(req, res) {
-  res.sendFile(path.join(import.meta.dirname, "../files/castellatedabbey.html"));
-});
-router.get("/scriptii.js", auth, function(req, res) {
-  res.sendFile(path.join(import.meta.dirname, "../files/scriptii.js"));
-});
 router.get("/vobi.js", auth, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/vobi.js"));
 });
