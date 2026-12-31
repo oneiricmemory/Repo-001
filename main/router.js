@@ -42,6 +42,7 @@ router.post("/lol.php", auth, function(req, res) {
 });
 router.post("/kek.php", loginLimiter, function(req, res) {
   async function kek() {
+    const dummy = bcrypt.hashSync("random-dummy-password-that-is-never-used", 12);
     const {name, password} = req.body ?? {};
     if (typeof name !== "string" || typeof password !== "string" || !name.trim() || !password) {
       return {empty: 1};
@@ -51,7 +52,7 @@ router.post("/kek.php", loginLimiter, function(req, res) {
     if (data) {
       pcomp.val = await bcrypt.compare(password, data.password);
     } else {
-      pcomp.val = false;
+      pcomp.val = await bcrypt.compare(password, dummy);
     }
     return {empty: 0, data: data, pcomp: pcomp.val};
   }
