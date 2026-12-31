@@ -18,8 +18,11 @@ router.get("/", indexCsp, function(req, res) {
 router.get("/scripti.js", function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/scripti.js"));
 });
-router.get("/vobi.js", auth, function(req, res) {
+router.get("/vobi.js", function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/vobi.js"));
+});
+router.get("/vobii.js", auth, function(req, res) {
+  res.sendFile(path.join(import.meta.dirname, "../files/vobii.js"));
 });
 router.post("/lol.php", auth, function(req, res) {
   req.session.destroy(function (err) {
