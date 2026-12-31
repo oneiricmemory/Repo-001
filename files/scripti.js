@@ -82,6 +82,6 @@ watch(mstate, () => {
   if (mstate.val == 1) {
     aarr[cccc.val].unmount();
     mmm(Vuapp[1], 1);
+    mstate.val = 0;
   }
-  mstate.val = 0;
 });
