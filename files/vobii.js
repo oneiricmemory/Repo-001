@@ -19,7 +19,7 @@ export default {
         .catch(function(err) {
           console.log(err);
           alert(err);
-        });
+        })
         .finally(function() {
           state.clicked = 0;
         });
