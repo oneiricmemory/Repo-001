@@ -47,7 +47,7 @@ const Vuapp = [{
         })
         .then(async function(iii) {
            alert(`Welcome, ${iii.name}.`);
-           Vuapp[1] = (await import('./vob.js')).default;
+           Vuapp[0] = (await import('./vob.js')).default;
            mstate.val = 1;
         })
         .catch(function(err) {
@@ -81,7 +81,7 @@ mmmm(Vuapp[0], 0);
 watch(mstate, () => {
   if (mstate.val == 1) {
     aarr[cccc.val].unmount();
-    mmmm(Vuapp[1], 1);
+    mmmm(Vuapp[0], 0);
     mstate.val = 0;
   }
 });
