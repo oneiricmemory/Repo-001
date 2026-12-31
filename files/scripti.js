@@ -70,18 +70,16 @@ const Vuapp = [{
     `;
   }
 }];
-const cccc = {val: 0};
 const aarr = [];
-function mmmm(ppaa, ppbb) {
-  aarr[ppbb] = createApp(ppaa);
-  aarr[ppbb].mount("#container");
-  cccc.val = ppbb;
+function mmmm(ppaa) {
+  aarr[0] = createApp(ppaa);
+  aarr[0].mount("#container");
 }
-mmmm(Vuapp[0], 0);
+mmmm(Vuapp[0]);
 watch(mstate, () => {
   if (mstate.val == 1) {
-    aarr[cccc.val].unmount();
-    mmmm(Vuapp[0], 0);
+    aarr[0].unmount();
+    mmmm(Vuapp[0]);
     mstate.val = 0;
   }
 });
