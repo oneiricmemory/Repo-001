@@ -27,7 +27,7 @@ router.get("/vobii.js", auth, function(req, res) {
 });
 router.get("/redroom.php", auth, function(req, res) {
   if (!(req.session.skey >= 2)) {
-    res.sendStatus(404);
+    res.sendStatus(403);
   } else {
     res.send("heh");
   }
