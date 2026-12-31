@@ -1,4 +1,4 @@
-const {h, ref} = Vue;
+const {h, ref, reactive} = Vue;
 const html = htm.bind(h);
 export default {
   setup: function() {
