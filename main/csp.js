@@ -18,5 +18,5 @@ function csp(imgSrc) {
     }
   });
 }
-export const indexCsp = csp(["'self'"]);
+export const indexCsp = csp(["'self'", "https://external-content.duckduckgo.com"]);
 export const dashCsp = csp(["'self'", "https://external-content.duckduckgo.com"]);
