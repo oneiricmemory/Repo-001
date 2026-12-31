@@ -3,7 +3,7 @@ const {animate, scroll} = Motion;
 const html = htm.bind(h);
 const mstate = reactive({val: 0});
 const Vuapp = [];
-const Vuapp[0] =
+Vuapp[0] = (await import('./vobi.js')).default;
 const aarr = [];
 function mmmm(ppaa) {
   aarr[0] = createApp(ppaa);
