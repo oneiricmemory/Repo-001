@@ -24,6 +24,9 @@ router.get("/vobi.js", function(req, res) {
 router.get("/vobii.js", auth, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/vobii.js"));
 });
+router.get("/redroom.php", function(req, res) {
+  res.send("heh");
+});
 router.post("/lol.php", auth, function(req, res) {
   req.session.destroy(function (err) {
     if (err) {
