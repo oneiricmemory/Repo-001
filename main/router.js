@@ -26,6 +26,8 @@ router.get("/vobii.js", auth, function(req, res) {
 });
 router.get("/redroom.php", auth, function(req, res) {
   if (req.session.skey < 2) {
+    
+  } else {
     res.send("heh");
   }
 });
