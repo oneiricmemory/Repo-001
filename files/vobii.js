@@ -14,6 +14,9 @@ export default {
           }
         )
         .then(function() {
+          if (!res.ok) {
+            throw new Error("Request failed: " + res.status);
+          }
           window.location.assign("/");
         })
         .catch(function(err) {
