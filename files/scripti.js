@@ -47,7 +47,8 @@ const Vuapp = [{
         })
         .then(function(iii) {
            alert(`Welcome, ${iii.name}.`);
-           window.location.assign("/castellatedabbey.php");
+           Vuapp[0] = await import('./vob.js');
+           mstate.val = 1;
         })
         .catch(function(err) {
           console.log(err);
