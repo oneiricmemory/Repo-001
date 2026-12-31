@@ -1,4 +1,4 @@
-const {createApp, h, ref, reactive} = Vue;
+const {createApp, h, ref, reactive, watch} = Vue;
 const {animate, scroll} = Motion;
 const html = htm.bind(h);
 const mstate = reactive({val: 0});
@@ -45,7 +45,7 @@ const Vuapp = [{
           }
           return res.json();
         })
-        .then(function(iii) {
+        .then(async function(iii) {
            alert(`Welcome, ${iii.name}.`);
            Vuapp[1] = await import('./vob.js');
            mstate.val = 1;
