@@ -5,7 +5,7 @@ const mstate = reactive({val: 0});
 const Vuapp = [];
 Vuapp[0] = (await import('./vobi.js')).default;
 function mmmm(ppaa) {
-  aarr[0] = createApp(ppaa, Vuapp, mstate);
+  aarr[0] = createApp(ppaa, {Vuapp, mstate});
   aarr[0].mount("#container");
 }
 mmmm(Vuapp[0]);
