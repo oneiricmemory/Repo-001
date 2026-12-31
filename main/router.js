@@ -24,8 +24,10 @@ router.get("/vobi.js", function(req, res) {
 router.get("/vobii.js", auth, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/vobii.js"));
 });
-router.get("/redroom.php", function(req, res) {
-  res.send("heh");
+router.get("/redroom.php", auth, function(req, res) {
+  if (req.session.skey < 2) {
+    res.send("heh");
+  }
 });
 router.post("/lol.php", auth, function(req, res) {
   req.session.destroy(function (err) {
@@ -66,6 +68,7 @@ router.post("/kek.php", loginLimiter, function(req, res) {
           }
           req.session.userId = jjj.data.name;
           req.session.isAuthenticated = true;
+          req.session.skey = 1;
           res.json(ttt);
         });
       } else {
