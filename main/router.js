@@ -25,7 +25,7 @@ router.get("/vobii.js", auth, function(req, res) {
   res.sendFile(path.join(import.meta.dirname, "../files/vobii.js"));
 });
 router.get("/redroom.php", auth, function(req, res) {
-  if (req.session.skey =< 2) {
+  if (req.session.skey < 2) {
     res.send("heh");
   }
 });
