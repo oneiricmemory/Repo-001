@@ -15,6 +15,7 @@ export async function clsmdb() {
 }
 export const userSchema = new mongoose.Schema({
   name: String,
-  password: String
+  password: String,
+  skey: Number
 });
 export const cUser = mongoose.model("cUser", userSchema);
