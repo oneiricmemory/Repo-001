@@ -27,7 +27,7 @@ const ses = session({
   rolling: true,
   saveUninitialized: false,
   store: new MemoryStore({
-      checkPeriod: 86400000 // prune expired entries every 24h
+    checkPeriod: 86400000 // prune expired entries every 24h
   }),
   cookie: {
     secure: process.env.NODE_ENV === "production",
