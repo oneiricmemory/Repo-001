@@ -5,7 +5,7 @@ import router from "./main/router.js";
 import {rateLimit} from 'express-rate-limit';
 import session from "express-session";
 import helmet from "helmet";
-import MongoStore from "connect-mongo";
+import MemoryStore from "memorystore";
 const app = express();
 app.set("trust proxy", 3);
 const port = process.env.PORT || 4000;
@@ -25,7 +25,9 @@ const ses = session({
   resave: false,
   rolling: true,
   saveUninitialized: false,
-  store: MongoStore.create({mongoUrl: process.env.MONGODB_URI}),
+  store: new MemoryStore({
+      checkPeriod: 86400000 // prune expired entries every 24h
+  }),
   cookie: {
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
